@@ -1,17 +1,17 @@
 import argparse
 import pandas as pd
-from cycles import Cycles
+from cycles import read_weather
 from cycles import CyclesRunner
 from pathlib import Path
 from typing import Callable, TextIO
 from config import RUN_CSV, MW_STATES, CYCLES, PLANTING_START, PLANTING_END, SOIL_TEMPERATURE
 
 def main(args: argparse.Namespace) -> None:
-    baseline, rcp, model, test = args.baseline, args.rcp, args.model, args.test
+    baseline, rcp, model, no_till, test = args.baseline, args.rcp, args.model, args.nt, args.test
     start_year: int = 1979 if baseline else 2055
     end_year: int = 2024 if baseline else 2099
     simulation_file: Path = Path('./') / 'baseline_simulations.csv' if baseline else f'{model}_rcp{rcp}_simulations.csv'
-    summary_file: Path = Path('./') / 'baseline_summary' if baseline else f'{model}_rcp{rcp}_summary'
+    summary_file: Path = Path('./') / 'baseline_summary' if baseline else f'{model}_rcp{rcp}_{"nt" if no_till else "ct"}_summary'
 
     # Generate simulation CO2 file
     if baseline is True:
@@ -20,20 +20,20 @@ def main(args: argparse.Namespace) -> None:
         generate_co2_file(f'co2_rcp{rcp}.txt')
 
     # Generate an operation file template
-    generate_operation_template(baseline, start_year, end_year)
+    generate_operation_template(baseline, no_till, start_year, end_year)
 
     # Generate a simulation file
     generate_simulation_file(baseline, rcp, model, simulation_file, test)
 
     # Define control and operation parameters
     control_dict: Callable = lambda x: {
-        'simulation_name': x['GID'],
+        'simulation_name': f'{x["GID"]}_{"nt" if no_till else "ct"}',
         'simulation_start_date': start_year,
         'simulation_end_date': end_year,
         'rotation_size': 1 if baseline else end_year - start_year + 1,
-        'crop_file': 'Maize.crop',
-        'operation_file': f'{x["GID"]}.operation',
-        'soil_file': x['Soil'] if baseline else f'{x["GID"]}_ss.soil',
+        'crop_file': 'AllCrops.crop',
+        'operation_file': f'{x["GID"]}_{"nt" if no_till else "ct"}.operation',
+        'soil_file': x['Soil'] if baseline else f'{x["GID"]}_{"nt" if no_till else "ct"}_ss.soil',
         'weather_file': x['Weather'],
         'automatic_nitrogen': 1,
         'daily_weather_out': 0,
@@ -96,7 +96,7 @@ def write_to_operation_file(f: TextIO, operation_name: str, operation_dict: dict
     f.write('\n')
     
 
-def generate_operation_template(baseline: bool, start_year: int, end_year: int) -> None:
+def generate_operation_template(baseline: bool, no_till: bool, start_year: int, end_year: int) -> None:
     template_path = Path('template')
     template_path.mkdir(exist_ok=True)
 
@@ -112,6 +112,69 @@ def generate_operation_template(baseline: bool, start_year: int, end_year: int) 
                     'depth': 0.0,
                     'soil_disturb_ratio': 0.0,
                     'mixing_efficiency': 0.0,
+                    'crop_name': 'N/A',
+                    'frac_thermal_time': 0.0,
+                    'kill_efficiency': 0.0,
+                }
+            )
+
+            if not no_till:
+                write_to_operation_file(
+                    f,
+                    'tillage',
+                    {
+                        'year': year,
+                        'doy': '$TD',
+                        'tool': 'Plow_moldboard',
+                        'depth': 0.2,
+                        'soil_disturb_ratio': 29,
+                        'mixing_efficiency': 0.8,
+                        'crop_name': 'N/A',
+                        'frac_thermal_time': 0.0,
+                        'kill_efficiency': 0.0,
+                    }
+                )
+                write_to_operation_file(
+                    f,
+                    'tillage',
+                    {
+                        'year': year,
+                        'doy': '$TD',
+                        'tool': 'Cultivator_field_6-12_in_sweeps',
+                        'depth': 0.11,
+                        'soil_disturb_ratio': 20,
+                        'mixing_efficiency': 0.202386,
+                        'crop_name': 'N/A',
+                        'frac_thermal_time': 0.0,
+                        'kill_efficiency': 0.0,
+                    }
+                )
+                write_to_operation_file(
+                    f,
+                    'tillage',
+                    {
+                        'year': year,
+                        'doy': '$TD',
+                        'tool': 'Cultivator_field_6-12_in_sweeps',
+                        'depth': 0.11,
+                        'soil_disturb_ratio': 20,
+                        'mixing_efficiency': 0.202386,
+                        'crop_name': 'N/A',
+                        'frac_thermal_time': 0.0,
+                        'kill_efficiency': 0.0,
+                    }
+                )
+
+            write_to_operation_file(
+                f,
+                'tillage',
+                {
+                    'year': year,
+                    'doy': '$TD',
+                    'tool': 'Planter_double_disk_opnr',
+                    'depth': 0.065,
+                    'soil_disturb_ratio': 5,
+                    'mixing_efficiency': 0.071554,
                     'crop_name': 'N/A',
                     'frac_thermal_time': 0.0,
                     'kill_efficiency': 0.0,
@@ -149,7 +212,7 @@ def generate_operation_template(baseline: bool, start_year: int, end_year: int) 
                     'min_smc': '-999',   
                     'max_soil_temp': '-999',
                     'min_soil_temp': '-999',
-                    'crop': 'Switchgrass',
+                    'crop': 'WinterRye',
                     'use_auto_irr': 0,
                     'use_auto_fert': 0,
                     'density': 1.0,
@@ -179,20 +242,18 @@ def _select_rm(thermal_time: pd.DataFrame | pd.Series) -> int:
 
 
 def select_relative_maturity_groups(baseline: bool, fn: str) -> dict:
-    cycles = Cycles(input_path='./input', output_path='./output')
-
     try:
-        cycles.read_weather(weather=fn)
+        weather = read_weather(f'input/{fn}')
     except:
         return None
 
-    cycles.weather['temperature'] = 0.5 * (cycles.weather['TX'] + cycles.weather['TN'])
-    cycles.weather['thermal_time'] = cycles.weather['temperature'].map(lambda x: 0.0 if x < 6.0 else x - 6.0)
+    weather['temperature'] = 0.5 * (weather['TX'] + weather['TN'])
+    weather['thermal_time'] = weather['temperature'].map(lambda x: 0.0 if x < 6.0 else x - 6.0)
 
     if baseline:
-        return {'RM': _select_rm(cycles.weather[['DOY', 'thermal_time']].groupby('DOY').mean().drop(366))}
+        return {'RM': _select_rm(weather[['DOY', 'thermal_time']].groupby('DOY').mean().drop(366))}
     else:
-        s = cycles.weather[['YEAR', 'thermal_time']].groupby('YEAR').agg(_select_rm)
+        s = weather[['YEAR', 'thermal_time']].groupby('YEAR').agg(_select_rm)
 
         return s.rename(index=lambda y: f'{y}.RM').to_dict()['thermal_time']
 
@@ -234,6 +295,11 @@ if __name__ == '__main__':
         '--test',
         action='store_true',
         help='Run a test run',
+    )
+    parser.add_argument(
+        '--nt',
+        action='store_true',
+        help='No-till',
     )
     parser.add_argument(
         '--rcp',
