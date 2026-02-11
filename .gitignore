@@ -208,11 +208,10 @@ __marimo__/
 
 /input/*
 !/input/co2_*.txt
-!/input/Maize.crop
+!/input/AllCrops.crop
 /output
 /summary
 alpha*
 /*_simulations.csv
 /template
-/bin/Cycles
 /slurm-*.out
