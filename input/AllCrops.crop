@@ -723,3 +723,335 @@ CLIPPING_BIOMASS_THRESHOLD_UPPER            999         # (Mg/ha)
 CLIPPING_BIOMASS_DESTINY                    REMOVE      # (-)
 HARVEST_TIMING                              95          # (%)
 KILL_AFTER_HARVEST                          0           # (-)
+
+############################################
+# CROP DESCRIPTION                         #
+############################################
+NAME                                        WinterWheat
+                            # Phenology
+THERMAL_TIME_TO_EMERGENCE                   100         # (degree C day)
+FLOWERING_TT                                300         # (degree C day) low values for failed crop
+MATURITY_TT                                 500         # (degree C day) 1800 low values for failed crop
+BASE_TEMPERATURE_FOR_DEVELOPMENT            2           # (degree C)
+OPTIMUM_TEMPERATURE_FOR_DEVELOPMENT         20          # (degree C)
+MAX_TEMPERATURE_FOR_DEVELOPMENT             35          # (degree C)
+PHOTOPERIOD_MIN                             8
+PHOTOPERIOD_MAX                             18
+THERMAL_TIME_VERNALIZATION                  340
+THERMAL_TIME_FLOWERING_AT_PMAX              370 # 645
+THERMAL_TIME_GRAIN_FILLING                  500
+VERNALIZATION_TEMPERATURE_THRESHOLD_LOWER   -4
+VERNALIZATION_TEMPERATURE_THRESHOLD_OPTIMAL 1.5
+VERNALIZATION_TEMPERATURE_THRESHOLD_UPPER   15   
+TEMPERATURE_POST_FLOWERING_LOWER            7
+TEMPERATURE_POST_FLOWERING_OPTIMAL          20
+TEMPERATURE_POST_FLOWERING_UPPER            35
+DEVERNALIZATION_TEMPERATURE                 15
+                            # Allocation
+INITIAL_PARTITIONING_TO_SHOOT               0.45        # (100%)
+FINAL_PARTITIONING_TO_SHOOT                 0.95        # (100%)
+MAXIMUM_HARVEST_INDEX                       0.52        # (-)
+MINIMUM_HARVEST_INDEX                       0.2         # (-)
+HARVEST_INDEX_SLOPE_MULTIPLIER              1.0         # (-)
+N_MAX_CONCENTRATION_GRAIN                   4.0         # (%)
+N_MIN_CONCENTRATION_GRAIN                   1.2         # (%)
+N_MAX_CONCENTRATION_STRAW                   1.4         # (%)
+N_MIN_CONCENTRATION_STRAW                   0.2         # (%)
+N_PARTITIONING_FACTOR                       0.73        # (-)
+                            # Root
+MAXIMUM_ROOTING_DEPTH                       2           # (m)
+                            # Growth
+RADIATION_USE_EFFICIENCY                    1.6         # (g/MJ solar radiation)
+TRANSPIRATION_USE_EFFICIENCY                6           # (g/kg)
+                            # Transpiration
+MIN_TEMPERATURE_FOR_TRANSPIRATION           0           # (degree C)
+THRESHOLD_TEMPERATURE_FOR_TRANSPIRATION     12          # (degree C)
+KC                                          1           # (-)
+LWP_STRESS_ONSET                            -1000       # (J/kg)
+LWP_WILTING_POINT                           -2100       # (J/kg)
+TRANSPIRATION_MAX                           8           # (mm/day)
+                            # Stress
+MIN_TEMPERATURE_FOR_COLD_DAMAGE             -25         # (degree C)
+THRESHOLD_TEMPERATURE_FOR_COLD_DAMAGE       -10         # (degree C)
+                            # Nutrition
+N_MAX_CONCENTRATION                         0.07        # (g/g)
+N_DILUTION_SLOPE                            0.45        # (-)
+                            # Classification
+ANNUAL                                      1           # (-)
+LEGUME                                      0           # (-)
+C3                                          1           # (-)
+                            # Management
+MAXIMUM_SOIL_COVERAGE                       100         # (%)
+STANDING_RESIDUE_AT_HARVEST                 40          # (%)
+RESIDUE_REMOVED                             0           # (%)
+CLIPPING_BIOMASS_THRESHOLD_LOWER            0.5         # (Mg/ha)
+CLIPPING_BIOMASS_THRESHOLD_UPPER            999         # (Mg/ha)
+CLIPPING_BIOMASS_DESTINY                    REMOVE      # (-)
+HARVEST_TIMING                              -999        # (%)
+KILL_AFTER_HARVEST                          1           # (-)
+
+############################################
+# CROP DESCRIPTION                         #
+############################################
+NAME                                        WinterBarley
+                            # Phenology
+THERMAL_TIME_TO_EMERGENCE                   100         # (degree C day)
+FLOWERING_TT                                300        # (degree C day)
+MATURITY_TT                                 500        # (degree C day)
+BASE_TEMPERATURE_FOR_DEVELOPMENT            2           # (degree C)
+OPTIMUM_TEMPERATURE_FOR_DEVELOPMENT         20          # (degree C)
+MAX_TEMPERATURE_FOR_DEVELOPMENT             35          # (degree C)
+PHOTOPERIOD_MIN                             8
+PHOTOPERIOD_MAX                             18
+THERMAL_TIME_VERNALIZATION                  340
+THERMAL_TIME_FLOWERING_AT_PMAX              320  # 595 
+THERMAL_TIME_GRAIN_FILLING                  500
+VERNALIZATION_TEMPERATURE_THRESHOLD_LOWER   -4
+VERNALIZATION_TEMPERATURE_THRESHOLD_OPTIMAL 1.5
+VERNALIZATION_TEMPERATURE_THRESHOLD_UPPER   15   
+TEMPERATURE_POST_FLOWERING_LOWER            7
+TEMPERATURE_POST_FLOWERING_OPTIMAL          20
+TEMPERATURE_POST_FLOWERING_UPPER            35
+DEVERNALIZATION_TEMPERATURE                 15
+                            # Allocation
+INITIAL_PARTITIONING_TO_SHOOT               0.45        # (100%)
+FINAL_PARTITIONING_TO_SHOOT                 0.95        # (100%)
+MAXIMUM_HARVEST_INDEX                       0.52        # (-)
+MINIMUM_HARVEST_INDEX                       0.2         # (-)
+HARVEST_INDEX_SLOPE_MULTIPLIER              1.0         # (-)
+N_MAX_CONCENTRATION_GRAIN                   3.5         # (%)
+N_MIN_CONCENTRATION_GRAIN                   1.1         # (%)
+N_MAX_CONCENTRATION_STRAW                   1.5         # (%)
+N_MIN_CONCENTRATION_STRAW                   0.25         # (%)
+N_PARTITIONING_FACTOR                       0.19        # (-)
+                            # Root
+MAXIMUM_ROOTING_DEPTH                       2           # (m)
+                            # Growth
+RADIATION_USE_EFFICIENCY                    1.6         # (g/MJ solar radiation)
+TRANSPIRATION_USE_EFFICIENCY                6           # (g/kg)
+                            # Transpiration
+MIN_TEMPERATURE_FOR_TRANSPIRATION           0           # (degree C)
+THRESHOLD_TEMPERATURE_FOR_TRANSPIRATION     12          # (degree C)
+KC                                          1           # (-)
+LWP_STRESS_ONSET                            -1000       # (J/kg)
+LWP_WILTING_POINT                           -2100       # (J/kg)
+TRANSPIRATION_MAX                           8           # (mm/day)
+                            # Stress
+MIN_TEMPERATURE_FOR_COLD_DAMAGE             -20         # (degree C)
+THRESHOLD_TEMPERATURE_FOR_COLD_DAMAGE       -10         # (degree C)
+                            # Nutrition
+N_MAX_CONCENTRATION                         0.07        # (g/g)
+N_DILUTION_SLOPE                            0.45        # (-)
+                            # Classification
+ANNUAL                                      1           # (-)
+LEGUME                                      0           # (-)
+C3                                          1           # (-)
+                            # Management
+MAXIMUM_SOIL_COVERAGE                       100         # (%)
+STANDING_RESIDUE_AT_HARVEST                 40          # (%)
+RESIDUE_REMOVED                             0           # (%)
+CLIPPING_BIOMASS_THRESHOLD_LOWER            0.5         # (Mg/ha)
+CLIPPING_BIOMASS_THRESHOLD_UPPER            999         # (Mg/ha)
+CLIPPING_BIOMASS_DESTINY                    REMOVE      # (-)
+HARVEST_TIMING                              -999        # (%)
+KILL_AFTER_HARVEST                          1           # (-)
+
+############################################
+# CROP DESCRIPTION                         #
+############################################
+NAME                                        Pennycress
+                            # Phenology
+THERMAL_TIME_TO_EMERGENCE                   100         # (degree C day)
+FLOWERING_TT                                300        # (degree C day)
+MATURITY_TT                                 500       # (degree C day)
+BASE_TEMPERATURE_FOR_DEVELOPMENT            2           # (degree C)
+OPTIMUM_TEMPERATURE_FOR_DEVELOPMENT         20          # (degree C)
+MAX_TEMPERATURE_FOR_DEVELOPMENT             35          # (degree C)
+PHOTOPERIOD_MIN                             8
+PHOTOPERIOD_MAX                             18
+THERMAL_TIME_VERNALIZATION                  340 #faster?
+THERMAL_TIME_FLOWERING_AT_PMAX              290 # 560
+THERMAL_TIME_GRAIN_FILLING                  425
+VERNALIZATION_TEMPERATURE_THRESHOLD_LOWER   -4
+VERNALIZATION_TEMPERATURE_THRESHOLD_OPTIMAL 1.5
+VERNALIZATION_TEMPERATURE_THRESHOLD_UPPER   15   
+TEMPERATURE_POST_FLOWERING_LOWER            7
+TEMPERATURE_POST_FLOWERING_OPTIMAL          20
+TEMPERATURE_POST_FLOWERING_UPPER            35
+DEVERNALIZATION_TEMPERATURE                 15
+                            # Allocation
+INITIAL_PARTITIONING_TO_SHOOT               0.45        # (100%)
+FINAL_PARTITIONING_TO_SHOOT                 0.95        # (100%)
+MAXIMUM_HARVEST_INDEX                       0.4        # (-)
+MINIMUM_HARVEST_INDEX                       0.15         # (-)
+HARVEST_INDEX_SLOPE_MULTIPLIER              1.0         # (-)
+N_MAX_CONCENTRATION_GRAIN                   -999         # (%)
+N_MIN_CONCENTRATION_GRAIN                   -999        # (%)
+N_MAX_CONCENTRATION_STRAW                   -999        # (%)
+N_MIN_CONCENTRATION_STRAW                   -999        # (%)
+N_PARTITIONING_FACTOR                       -999        # (-)
+                            # Root
+MAXIMUM_ROOTING_DEPTH                       .75           # (m)
+                            # Growth
+RADIATION_USE_EFFICIENCY                    1.4         # (g/MJ solar radiation)
+TRANSPIRATION_USE_EFFICIENCY                5.5           # (g/kg)
+                            # Transpiration
+MIN_TEMPERATURE_FOR_TRANSPIRATION           0           # (degree C)
+THRESHOLD_TEMPERATURE_FOR_TRANSPIRATION     12          # (degree C)
+KC                                          1           # (-)
+LWP_STRESS_ONSET                            -800       # (J/kg)
+LWP_WILTING_POINT                           -1800       # (J/kg)
+TRANSPIRATION_MAX                           8           # (mm/day)
+                            # Stress
+MIN_TEMPERATURE_FOR_COLD_DAMAGE             -25         # (degree C)
+THRESHOLD_TEMPERATURE_FOR_COLD_DAMAGE       -10         # (degree C)
+                            # Nutrition
+N_MAX_CONCENTRATION                         0.07        # (g/g)
+N_DILUTION_SLOPE                            0.45        # (-)
+                            # Classification
+ANNUAL                                      1           # (-)
+LEGUME                                      0           # (-)
+C3                                          1           # (-)
+                            # Management
+MAXIMUM_SOIL_COVERAGE                       100         # (%)
+STANDING_RESIDUE_AT_HARVEST                 20          # (%)
+RESIDUE_REMOVED                             0           # (%)
+CLIPPING_BIOMASS_THRESHOLD_LOWER            0.5         # (Mg/ha)
+CLIPPING_BIOMASS_THRESHOLD_UPPER            999         # (Mg/ha)
+CLIPPING_BIOMASS_DESTINY                    REMOVE      # (-)
+HARVEST_TIMING                              -999        # (%)
+KILL_AFTER_HARVEST                          1           # (-)
+
+############################################
+# CROP DESCRIPTION                         #
+############################################
+NAME                                        WinterRye
+                            # Phenology
+THERMAL_TIME_TO_EMERGENCE                   100         # (degree C day)
+FLOWERING_TT                                300        # (degree C day)
+MATURITY_TT                                 500        # (degree C day)
+BASE_TEMPERATURE_FOR_DEVELOPMENT            2           # (degree C)
+OPTIMUM_TEMPERATURE_FOR_DEVELOPMENT         20          # (degree C)
+MAX_TEMPERATURE_FOR_DEVELOPMENT             35          # (degree C)
+PHOTOPERIOD_MIN                             8
+PHOTOPERIOD_MAX                             18
+THERMAL_TIME_VERNALIZATION                  340
+THERMAL_TIME_FLOWERING_AT_PMAX              320  # 595 
+THERMAL_TIME_GRAIN_FILLING                  500
+VERNALIZATION_TEMPERATURE_THRESHOLD_LOWER   -4
+VERNALIZATION_TEMPERATURE_THRESHOLD_OPTIMAL 1.5
+VERNALIZATION_TEMPERATURE_THRESHOLD_UPPER   15   
+TEMPERATURE_POST_FLOWERING_LOWER            7
+TEMPERATURE_POST_FLOWERING_OPTIMAL          20
+TEMPERATURE_POST_FLOWERING_UPPER            35
+DEVERNALIZATION_TEMPERATURE                 15
+                            # Allocation
+INITIAL_PARTITIONING_TO_SHOOT               0.45        # (100%)
+FINAL_PARTITIONING_TO_SHOOT                 0.95        # (100%)
+MAXIMUM_HARVEST_INDEX                       0.35        # (-)
+MINIMUM_HARVEST_INDEX                       0.2         # (-)
+HARVEST_INDEX_SLOPE_MULTIPLIER              1.0         # (-)
+N_MAX_CONCENTRATION_GRAIN                   4.0         # (%)
+N_MIN_CONCENTRATION_GRAIN                   1.2         # (%)
+N_MAX_CONCENTRATION_STRAW                   1.4         # (%)
+N_MIN_CONCENTRATION_STRAW                   0.2         # (%)
+N_PARTITIONING_FACTOR                       0.73        # (-)
+                            # Root
+MAXIMUM_ROOTING_DEPTH                       2           # (m)
+                            # Growth
+RADIATION_USE_EFFICIENCY                    1.6         # (g/MJ solar radiation)
+TRANSPIRATION_USE_EFFICIENCY                6           # (g/kg)
+                            # Transpiration
+MIN_TEMPERATURE_FOR_TRANSPIRATION           0           # (degree C)
+THRESHOLD_TEMPERATURE_FOR_TRANSPIRATION     8           # (degree C)
+KC                                          1           # (-)
+LWP_STRESS_ONSET                            -1000       # (J/kg)
+LWP_WILTING_POINT                           -2100       # (J/kg)
+TRANSPIRATION_MAX                           8           # (mm/day)
+                            # Stress
+MIN_TEMPERATURE_FOR_COLD_DAMAGE             -30         # (degree C)
+THRESHOLD_TEMPERATURE_FOR_COLD_DAMAGE       -10         # (degree C)
+                            # Nutrition
+N_MAX_CONCENTRATION                         0.07        # (g/g)
+N_DILUTION_SLOPE                            0.45        # (-)
+                            # Classification
+ANNUAL                                      1           # (-)
+LEGUME                                      0           # (-)
+C3                                          1           # (-)
+                            # Management
+MAXIMUM_SOIL_COVERAGE                       100         # (%)
+STANDING_RESIDUE_AT_HARVEST                 40          # (%)
+RESIDUE_REMOVED                             0           # (%)
+CLIPPING_BIOMASS_THRESHOLD_LOWER            0.5         # (Mg/ha)
+CLIPPING_BIOMASS_THRESHOLD_UPPER            999         # (Mg/ha)
+CLIPPING_BIOMASS_DESTINY                    REMOVE      # (-)
+HARVEST_TIMING                              -999        # (%)
+KILL_AFTER_HARVEST                          1           # (-)
+
+############################################
+# CROP DESCRIPTION                         #
+############################################
+NAME                                        RedClover
+                            # Phenology
+THERMAL_TIME_TO_EMERGENCE                   90          # (degree C day)
+FLOWERING_TT                                650         # (degree C day)
+MATURITY_TT                                 2150        # (degree C day)
+BASE_TEMPERATURE_FOR_DEVELOPMENT            4           # (degree C)
+OPTIMUM_TEMPERATURE_FOR_DEVELOPMENT         20          # (degree C)
+MAX_TEMPERATURE_FOR_DEVELOPMENT             35          # (degree C)
+PHOTOPERIOD_MIN                             -999
+PHOTOPERIOD_MAX                             -999
+THERMAL_TIME_VERNALIZATION                  -999
+THERMAL_TIME_FLOWERING_AT_PMAX              -999
+THERMAL_TIME_GRAIN_FILLING                  -999
+VERNALIZATION_TEMPERATURE_THRESHOLD_LOWER   -999
+VERNALIZATION_TEMPERATURE_THRESHOLD_OPTIMAL -999
+VERNALIZATION_TEMPERATURE_THRESHOLD_UPPER   -999
+TEMPERATURE_POST_FLOWERING_LOWER            -999
+TEMPERATURE_POST_FLOWERING_OPTIMAL          -999
+TEMPERATURE_POST_FLOWERING_UPPER            -999
+DEVERNALIZATION_TEMPERATURE                 -999
+                            # Allocation
+INITIAL_PARTITIONING_TO_SHOOT               0.4        # (100%)
+FINAL_PARTITIONING_TO_SHOOT                 0.75        # (100%)
+MAXIMUM_HARVEST_INDEX                       0.04        # (-)
+MINIMUM_HARVEST_INDEX                       0.01        # (-)
+HARVEST_INDEX_SLOPE_MULTIPLIER              1.0         # (-)
+N_MAX_CONCENTRATION_GRAIN                   -999        # (%)
+N_MIN_CONCENTRATION_GRAIN                   -999        # (%)
+N_MAX_CONCENTRATION_STRAW                   -999        # (%)
+N_MIN_CONCENTRATION_STRAW                   -999        # (%)
+N_PARTITIONING_FACTOR                       -999        # (-)
+                            # Root
+MAXIMUM_ROOTING_DEPTH                       3           # (m)
+                            # Growth
+RADIATION_USE_EFFICIENCY                    1.3         # (g/MJ solar radiation)
+TRANSPIRATION_USE_EFFICIENCY                4.9         # (g/kg)
+                            # Transpiration
+MIN_TEMPERATURE_FOR_TRANSPIRATION           2           # (degree C)
+THRESHOLD_TEMPERATURE_FOR_TRANSPIRATION     10          # (degree C)
+KC                                          1.2         # (-)
+LWP_STRESS_ONSET                            -1000       # (J/kg)
+LWP_WILTING_POINT                           -1800       # (J/kg)
+TRANSPIRATION_MAX                           10          # (mm/day)
+                            # Stress
+MIN_TEMPERATURE_FOR_COLD_DAMAGE             -20         # (degree C)
+THRESHOLD_TEMPERATURE_FOR_COLD_DAMAGE       3           # (degree C)
+                            # Nutrition
+N_MAX_CONCENTRATION                         0.07        # (g/g)
+N_DILUTION_SLOPE                            0.45        # (-)
+                            # Classification
+ANNUAL                                      0           # (-)
+LEGUME                                      1           # (-)
+C3                                          1           # (-)
+                            # Management
+MAXIMUM_SOIL_COVERAGE                       100         # (%)
+STANDING_RESIDUE_AT_HARVEST                 20          # (%)
+RESIDUE_REMOVED                             80          # (%)
+CLIPPING_BIOMASS_THRESHOLD_LOWER            1           # (Mg/ha)
+CLIPPING_BIOMASS_THRESHOLD_UPPER            4           # (Mg/ha)
+CLIPPING_BIOMASS_DESTINY                    REMOVE      # (-)
+HARVEST_TIMING                              60          # (%)
+KILL_AFTER_HARVEST                          0           # (-)
+HARVEST_TIMING                              -999        # (%)
+KILL_AFTER_HARVEST                          1           # (-)
