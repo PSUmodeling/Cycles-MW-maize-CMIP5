@@ -1,0 +1,25 @@
+# Cycles soil file for rainfed cropland in Adams, Illinois
+#
+# Clay, sand, soil organic carbon, bulk density, coarse fragments and pH are obtained from SoilGrids.
+# Hydrologic soil group, slope, and soil depth are obtained from gSSURGO.
+# The data are sampled at Latitude 39.9880, Longitude -91.1882.
+# NO3, NH4, and fractions of horizontal and vertical bypass flows are default empirical values.
+#
+# Hydrologic soil group C/D.
+# The curve number for row crops with straight row treatment is used.
+CURVE_NUMBER   	85
+SLOPE          	4.09
+LAYER  	THICK  	CLAY   	SAND   	SOC    	BD     	FC     	PWP    	SON    	NO3    	NH4    	ROCK   	BYP_H  	BYP_V  	pH
+#      	m      	%      	%      	%      	Mg/m3  	m3/m3  	m3/m3  	kg/ha  	kg/ha  	kg/ha  	m3/m3  	-      	-      	-
+1      	0.05   	29.1   	12.6   	2.48   	1.40   	-999   	-999   	-999   	10.0   	1.0    	0.01   	0.0    	0.0    	6.3
+2      	0.05   	31.7   	11.0   	1.55   	1.54   	-999   	-999   	-999   	10.0   	1.0    	0.01   	0.0    	0.0    	6.3
+3      	0.10   	32.2   	11.0   	1.29   	1.55   	-999   	-999   	-999   	7.0    	1.0    	0.01   	0.0    	0.0    	6.2
+4      	0.20   	34.9   	10.9   	0.86   	1.61   	-999   	-999   	-999   	4.0    	1.0    	0.01   	0.0    	0.0    	5.8
+5      	0.20   	36.9   	10.9   	0.69   	1.67   	-999   	-999   	-999   	2.0    	1.0    	0.01   	0.0    	0.0    	5.7
+6      	0.20   	37.0   	12.3   	0.34   	1.72   	-999   	-999   	-999   	1.0    	1.0    	0.01   	0.0    	0.0    	5.9
+7      	0.20   	37.0   	12.3   	0.34   	1.72   	-999   	-999   	-999   	1.0    	1.0    	0.01   	0.0    	0.0    	5.9
+8      	0.20   	36.3   	18.4   	0.15   	1.74   	-999   	-999   	-999   	1.0    	1.0    	0.01   	0.0    	0.0    	6.2
+9      	0.20   	36.3   	18.4   	0.15   	1.74   	-999   	-999   	-999   	1.0    	1.0    	0.01   	0.0    	0.0    	6.2
+10     	0.20   	36.3   	18.4   	0.15   	1.74   	-999   	-999   	-999   	1.0    	1.0    	0.01   	0.0    	0.0    	6.2
+11     	0.20   	36.3   	18.4   	0.15   	1.74   	-999   	-999   	-999   	1.0    	1.0    	0.01   	0.0    	0.0    	6.2
+12     	0.20   	36.3   	18.4   	0.15   	1.74   	-999   	-999   	-999   	1.0    	1.0    	0.01   	0.0    	0.0    	6.2
