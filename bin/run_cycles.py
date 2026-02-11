@@ -11,7 +11,7 @@ def main(args: argparse.Namespace) -> None:
     start_year: int = 1979 if baseline else 2055
     end_year: int = 2024 if baseline else 2099
     simulation_file: Path = Path('./') / 'baseline_simulations.csv' if baseline else f'{model}_rcp{rcp}_simulations.csv'
-    summary_file: Path = Path('./') / 'baseline_summary' if baseline else f'{model}_rcp{rcp}_{"nt" if no_till else "ct"}_summary'
+    summary_file: Path = Path('./') / f'baseline_{"nt" if no_till else "ct"}_summary.csv' if baseline else f'{model}_rcp{rcp}_{"nt" if no_till else "ct"}_summary.csv'
 
     # Generate simulation CO2 file
     if baseline is True:
