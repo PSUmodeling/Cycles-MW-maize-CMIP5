@@ -213,5 +213,6 @@ __marimo__/
 /summary
 alpha*
 /*_simulations.csv
+!baseline_simulations.csv
 /template
 /slurm-*.out
