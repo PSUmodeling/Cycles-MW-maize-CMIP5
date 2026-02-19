@@ -64,8 +64,16 @@ def main(args: argparse.Namespace) -> None:
         }
 
     # Run all simulations with CyclesRunner
-    df = pd.read_csv(simulation_file)
+    df = pd.read_csv(
+        simulation_file,
+        comment='#',
+    )
     if test: df = df.iloc[0:2]
+
+    df['state'] = df['GID'].map(lambda x: int(x.split('.')[1]))
+    df = df[df['state'].isin(MW_STATES)]
+    print(df)
+
     cycles_runner: CyclesRunner = CyclesRunner(
         simulations=df,
         summary=summary_file,
