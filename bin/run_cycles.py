@@ -68,11 +68,11 @@ def main(args: argparse.Namespace) -> None:
         simulation_file,
         comment='#',
     )
-    if test: df = df.iloc[0:2]
-
-    df['state'] = df['GID'].map(lambda x: int(x.split('.')[1]))
-    df = df[df['state'].isin(MW_STATES)]
-    print(df)
+    if test:
+        df = df.iloc[0:2]
+    else:
+        df['state'] = df['GID'].map(lambda x: int(x.split('.')[1]))
+        df = df[df['state'].isin(MW_STATES)]
 
     cycles_runner: CyclesRunner = CyclesRunner(
         simulations=df,
@@ -105,7 +105,7 @@ def write_to_operation_file(f: TextIO, operation_name: str, operation_dict: dict
     for key, value in operation_dict.items():
         f.write('%-20s %s\n' % (key.upper(), str(value)))
     f.write('\n')
-    
+
 
 def generate_operation_template(baseline: bool, no_till: bool, start_year: int, end_year: int) -> None:
     template_path = Path('template')
@@ -200,7 +200,7 @@ def generate_operation_template(baseline: bool, no_till: bool, start_year: int, 
                     'doy': '$PD1' if baseline else f'$PD{year}',
                     'end_doy': '$PD2' if baseline else f'$PDE{year}',
                     'max_smc': '1.05',
-                    'min_smc': '0.5',   
+                    'min_smc': '0.5',
                     'max_soil_temp': '-999',
                     'min_soil_temp': '$SOIL_TEMP',
                     'crop': '$CROP' if baseline else f'$CROP{year}',
@@ -211,7 +211,7 @@ def generate_operation_template(baseline: bool, no_till: bool, start_year: int, 
                     'clipping_end': 366,
                 }
             )
-            
+
             write_to_operation_file(
                 f,
                 'planting',
@@ -220,7 +220,7 @@ def generate_operation_template(baseline: bool, no_till: bool, start_year: int, 
                     'doy': '+7',
                     'end_doy': '-999',
                     'max_smc': '-999',
-                    'min_smc': '-999',   
+                    'min_smc': '-999',
                     'max_soil_temp': '-999',
                     'min_soil_temp': '-999',
                     'crop': 'WinterRye',
@@ -231,7 +231,7 @@ def generate_operation_template(baseline: bool, no_till: bool, start_year: int, 
                     'clipping_end': 366,
                 }
             )
-            
+
 
 def _select_rm(thermal_time: pd.DataFrame | pd.Series) -> int:
     relative_maturity_groups = {
@@ -287,7 +287,7 @@ def generate_simulation_file(rcp: int, model: str, simulation_file: Path, test: 
     df = df.drop(columns=['planting_start', 'planting_end', 'RM'])  # drop columns that are not needed for future simulations
     df = pd.concat([df, expanded_data], axis=1)
 
-    df.to_csv(simulation_file, index=False)
+    df.dropna().to_csv(simulation_file, index=False)
 
 
 if __name__ == '__main__':
